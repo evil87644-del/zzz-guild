@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guild ZZZ — پنل اعضا و چت</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --panel:rgba(18,12,30,0.85);
+    --neon1:#7c4dff;
+    --neon2:#00e5ff;
+    --text:#eef6ff;
+    --muted: rgba(255,255,255,0.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Vazirmatn",sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;padding:14px}
+  h1{margin:6px 0 12px 0;text-align:center;color:var(--neon2);text-shadow:0 0 12px var(--neon2)}
+  .wrap{max-width:980px;margin:0 auto}
+  .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+  .title{font-weight:800;font-size:20px;color:var(--neon1);text-shadow:0 0 10px var(--neon1)}
+  .card{background:var(--panel);border-radius:12px;padding:12px;border:1px solid rgba(124,77,255,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+  .members{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+  .member{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+    padding:10px;border-radius:10px;border:1px solid var(--muted);display:flex;flex-direction:column;gap:8px;
+  }
+  .member .head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .member .name{font-weight:800;color:var(--neon2)}
+  .member .nick{color:rgba(255,255,255,0.85)}
+  .role{color:var(--neon1);font-weight:700}
+  .pm-btn{
+    background:linear-gradient(90deg,var(--neon1),var(--neon2));color:#000;border:none;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:800;
+  }
+  .pm-btn:hover{transform:scale(1.03)}
+  /* Chat area */
+  #chatWrap{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .chat-card{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+  #loginBox{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  #pwInput{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:var(--text);min-width:180px}
+  .btn{background:linear-gradient(90deg,var(--neon1),var(--neon2));border:none;padding:10px 14px;border-radius:10px;color:#000;font-weight:800;cursor:pointer}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+  .status{font-size:13px;color:#bcdffd;opacity:.9}
+  #chatBox{height:320px;overflow:auto;padding:8px;border-radius:10px;background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.02)}
+  .msg{padding:8px 10px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .msg .left{max-width:84%}
+  .msg .meta{font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px}
+  .msg.user{background:linear-gradient(90deg,#001f2f,rgba(0,0,0,0.5));align-self:flex-end}
+  .msg.other{background:linear-gradient(90deg,#1a0028,rgba(0,0,0,0.5));align-self:flex-start}
+  .msg .del{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text);padding:6px;border-radius:8px;cursor:pointer}
+  .inputRow{display:flex;gap:8px;margin-top:6px}
+  input[type="text"]{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text)}
+  .muted{color:rgba(255,255,255,0.6);font-size:13px}
+  footer{text-align:center;margin-top:18px;color:rgba(255,255,255,0.6);opacity:.9}
+  @media(max-width:720px){ .members{grid-template-columns:1fr} #chatBox{height:300px} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="title">Guild ZZZ</div>
+        <div class="muted">لیست اعضا و چت گیلد — برای پیوی روی دکمه‌ی PM کلیک کنید</div>
+      </div>
+      <div style="text-align:left">
+        <div class="muted">گپ ایتا: <a href="https://eitaa.com/joinchat/2847933807C11c52b9a9c" target="_blank" style="color:var(--neon2);text-decoration:none">ورود به گپ</a></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 8px 0;color:var(--neon1)">تیم مدیریتی</h2>
+      <div class="members">
+        <!-- special roles first -->
+        <div class="member">
+          <div class="head">
+            <div>
+              <div class="name">@Offline_MEYBOD</div>
+              <div class="nick">میبود</div>
+            </div>
+            <div>
+              <div class="role">(افیسر گیلد)</div>
+              <div style="margin-top:8px"><button class="pm-btn" data-handle="@Offline_MEYBOD">پی‌وی</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="member">
+          <div class="head">
+            <div>
+              <div class="name">@id_mmd_sp</div>
+              <div class="nick">ممد اس پی</div>
+            </div>
+            <div>
+              <div class="role">(لیدر گیلد)</div>
+              <div style="margin-top:8px"><button class="pm-btn" data-handle="@id_mmd_sp">پی‌وی</button></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="member">
+          <div class="head">
+            <div>
+              <div class="name">@id_yasin_fs_2</div>
+              <div class="nick">یاسین</div>
+            </div>
+            <div>
+              <div class="role">(تستر)</div>
+              <div style="margin-top:8px"><button class="pm-btn" data-handle="@id_yasin_fs_2">پی‌وی</button></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- normal members -->
+        <div class="member"><div class="head"><div><div class="name">@pv_AMIRnz</div><div class="nick">اویل</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@pv_AMIRnz">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@HAD133g</div><div class="nick">هادی</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@HAD133g">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@PV_csshop1</div><div class="nick">علی سی اس</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@PV_csshop1">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@ALI_M4K</div><div class="nick">علی M4K</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@ALI_M4K">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@ARYA_1945</div><div class="nick">آریا</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@ARYA_1945">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@id_ump_sp2</div><div class="nick">یو ام پی</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@id_ump_sp2">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@PV_NEON</div><div class="nick">نعون</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@PV_NEON">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@MMD_OFF_GEM2</div><div class="nick">ممد شاپ</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@MMD_OFF_GEM2">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@id_hafez_sp</div><div class="nick">حافظ</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@id_hafez_sp">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@KingQ07</div><div class="nick">قاسم</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@KingQ07">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@PV_FONEX</div><div class="nick">فونیکس</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@PV_FONEX">پی‌وی</button></div></div></div></div>
+
+        <div class="member"><div class="head"><div><div class="name">@FF_MATIN_13</div><div class="nick">متین</div></div><div><div style="margin-top:8px"><button class="pm-btn" data-handle="@FF_MATIN_13">پی‌وی</button></div></div></div></div>
+
+      </div>
+    </div>
+
+    <!-- chat -->
+    <div id="chatWrap">
+      <div class="card chat-card">
+        <div id="loginBox">
+          <div class="muted">برای باز کردن چت، رمز را وارد کنید:</div>
+          <input id="pwInput" type="password" placeholder="رمز را اینجا وارد کنید">
+          <button class="btn" id="pwBtn">ورود</button>
+          <div id="loginStatus" class="status"></div>
+        </div>
+
+        <div id="chatArea" style="display:none;margin-top:10px">
+          <div id="chatBox" aria-live="polite"></div>
+
+          <div class="inputRow">
+            <input id="msgInput" type="text" placeholder="پیام خود را بنویس..." aria-label="پیام">
+            <button class="btn" id="sendMsg">ارسال</button>
+            <button class="btn ghost" id="logout">خروج</button>
+          </div>
+          <div class="muted" style="margin-top:8px">نوت: پیام‌ها محلی ذخیره می‌شوند (بدون سرور). برای پاک کردن پیام‌ها باید با رمز مالک وارد شوی.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>طراحی و کدنویسی توسط <strong>اویل</strong></footer>
+  </div>
+
+<script>
+/* رفتار PM buttons:
+   - data-handle مثل "@pv_AMIRnz"
+   - تبدیل به لینک eitaa: https://eitaa.com/<username_without_@>
+   - باز شدن در تب جدید
+*/
+
+// helper
+function usernameToEitaaUrl(handle){
+  if(!handle) return '#';
+  const h = handle.replace(/^@+/,'').trim();
+  // some eitaa profiles might be @username or numeric; using eitaa.com/<username>
+  return 'https://eitaa.com/' + encodeURIComponent(h);
+}
+
+// attach PM button handlers
+document.querySelectorAll('.pm-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const handle = btn.dataset.handle;
+    const url = usernameToEitaaUrl(handle);
+    window.open(url, '_blank');
+  });
+});
+
+/* ------------------ Chat with password (client-side only) ------------------ */
+const CHAT_KEY = 'zzz_guild_chat_v1';
+const ROLE_KEY = 'zzz_guild_role'; // 'guest' or 'owner'
+
+const pwInput = document.getElementById('pwInput');
+const pwBtn = document.getElementById('pwBtn');
+const loginStatus = document.getElementById('loginStatus');
+const chatArea = document.getElementById('chatArea');
+const chatBox = document.getElementById('chatBox');
+const msgInput = document.getElementById('msgInput');
+const sendMsgBtn = document.getElementById('sendMsg');
+const logoutBtn = document.getElementById('logout');
+
+const GUILD_PW = 'GUILD';
+const OWNER_PW = 'EVILOWNER';
+
+let role = sessionStorage.getItem(ROLE_KEY) || null;
+
+// load chat from localStorage
+function loadChat(){
+  const j = localStorage.getItem(CHAT_KEY);
+  try {
+    return j ? JSON.parse(j) : [];
+  } catch(e) { return []; }
+}
+function saveChat(messages){
+  localStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+}
+
+// render messages
+function renderChat(){
+  const msgs = loadChat();
+  chatBox.innerHTML = '';
+  msgs.forEach(m=>{
+    const div = document.createElement('div');
+    div.className = 'msg ' + (m.sender === (sessionStorage.getItem('zzz_user')||'') ? 'user' : 'other');
+    const left = document.createElement('div');
+    left.className = 'left';
+    left.innerHTML = `<div style="font-weight:800">${escapeHtml(m.sender)}</div><div style="margin-top:6px">${escapeHtml(m.text)}</div><div class="meta">${new Date(m.time).toLocaleString()}</div>`;
+    const actions = document.createElement('div');
+    // owner can delete any message
+    if(role === 'owner'){
+      const del = document.createElement('button');
+      del.className = 'del';
+      del.textContent = 'حذف';
+      del.addEventListener('click', ()=> {
+        if(!confirm('آیا پیام حذف شود؟')) return;
+        const filtered = msgs.filter(x=>x.id !== m.id);
+        saveChat(filtered);
+        renderChat();
+      });
+      actions.appendChild(del);
+    }
+    div.appendChild(left);
+    div.appendChild(actions);
+    chatBox.appendChild(div);
+  });
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// escape
+function escapeHtml(s=''){ return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+
+// login handling
+function setRole(r){
+  role = r;
+  if(r) sessionStorage.setItem(ROLE_KEY, r); else sessionStorage.removeItem(ROLE_KEY);
+  updateLoginUI();
+}
+
+function updateLoginUI(){
+  if(role){
+    loginStatus.textContent = role === 'owner' ? 'وارد شدید: مالک (اویل)' : 'وارد شدید: عضو معمولی';
+    pwInput.style.display = 'none';
+    pwBtn.style.display = 'none';
+    chatArea.style.display = 'block';
+    // set a default display name for this session (ask user)
+    if(!sessionStorage.getItem('zzz_user')){
+      const nm = prompt('نام نمایشی شما در چت را وارد کنید (مثلاً @pv_AMIRnz یا اسم کوتاه):','@guest');
+      sessionStorage.setItem('zzz_user', nm || '@guest');
+    }
+    renderChat();
+  } else {
+    loginStatus.textContent = '';
+    pwInput.style.display = 'inline-block';
+    pwBtn.style.display = 'inline-block';
+    chatArea.style.display = 'none';
+  }
+}
+
+// password check
+pwBtn.addEventListener('click', ()=>{
+  const v = (pwInput.value || '').trim();
+  if(!v) { loginStatus.textContent = 'لطفاً رمز را وارد کنید'; return; }
+  if(v === OWNER_PW){
+    setRole('owner'); pwInput.value = '';
+  } else if(v === GUILD_PW){
+    setRole('guest'); pwInput.value = '';
+  } else {
+    loginStatus.textContent = 'رمز اشتباه است';
+  }
+});
+
+// send message
+sendMsgBtn.addEventListener('click', sendMessage);
+msgInput.addEventListener('keydown', (e)=> { if(e.key === 'Enter') sendMessage(); });
+
+function sendMessage(){
+  if(!role){ alert('ابتدا با رمز وارد شوید'); return; }
+  const txt = msgInput.value.trim();
+  if(!txt) return;
+  const msgs = loadChat();
+  const m = { id: 'm-'+Math.random().toString(36).slice(2,9), sender: sessionStorage.getItem('zzz_user')||'@guest', text: txt, time: new Date().toISOString() };
+  msgs.push(m); saveChat(msgs);
+  msgInput.value = '';
+  renderChat();
+}
+
+// logout
+logoutBtn.addEventListener('click', ()=>{
+  if(confirm('خروج می‌خواهی؟')) {
+    sessionStorage.removeItem('zzz_user');
+    setRole(null);
+  }
+});
+
+// init on load
+(function init(){
+  if(sessionStorage.getItem(ROLE_KEY)) {
+    role = sessionStorage.getItem(ROLE_KEY);
+  }
+  updateLoginUI();
+})();
+</script>
+</body>
+</html>
